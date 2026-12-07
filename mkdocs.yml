@@ -1,0 +1,105 @@
+# Documentation site: MkDocs Material, published to GitHub Pages by .github/workflows/docs.yml.
+# The pages are the repository's own Markdown files (README.md, reference/, ...): scripts/docs_site_hooks.py
+# adds every page listed in `nav` from the repository root, so nothing is copied into docs/.
+# Local: `make docs` (serve with live reload) and `make docs-build` (strict build into site/, as CI does).
+site_name: ai-circus
+site_description: >-
+  The compact reference backend of the AI Open suite: one Python package with a RAG retriever, two agent demos
+  and the project conventions, plus a curated landscape of tools beyond the course.
+site_author: Angel Martinez-Tenor
+site_url: https://angelmtenor.github.io/ai-circus/
+repo_url: https://github.com/angelmtenor/ai-circus
+repo_name: angelmtenor/ai-circus
+edit_uri: edit/main/
+copyright: ai-circus · MIT License
+
+docs_dir: docs
+site_dir: site
+use_directory_urls: false
+
+hooks:
+  - scripts/docs_site_hooks.py
+
+validation:
+  omitted_files: warn
+  absolute_links: warn
+  unrecognized_links: warn
+  anchors: warn
+
+nav:
+  - Home: README.md
+  - Reference:
+      - Where the notes went: reference/README.md
+      - Landscape: reference/landscape.md
+  - Conventions:
+      - Agent rules (AGENTS.md): AGENTS.md
+      - Coding standards (SKILLS.md): SKILLS.md
+      - Commit style: styleguide.md
+      - Contributing: CONTRIBUTING.md
+      - Security: SECURITY.md
+      - Code of conduct: CODE_OF_CONDUCT.md
+  - Changelog: CHANGELOG.md
+
+theme:
+  name: material
+  language: en
+  font: false # system fonts; no request to a font CDN
+  icon:
+    repo: fontawesome/brands/github
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: deep purple
+      accent: amber
+      toggle:
+        icon: material/brightness-7
+        name: Dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: deep purple
+      accent: amber
+      toggle:
+        icon: material/brightness-4
+        name: Light mode
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.top
+    - navigation.footer
+    - toc.follow
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+    - content.action.view
+
+extra_css:
+  - stylesheets/extra.css
+
+extra:
+  generator: false
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/angelmtenor/ai-circus
+      name: Source on GitHub
+    - icon: material/school
+      link: https://angelmtenor.github.io/ai-open-training/
+      name: AI Open Training, the course
+    - icon: material/rocket-launch
+      link: https://angelmtenor.github.io/ai-circus-framework/
+      name: AI Open Framework
+
+plugins:
+  - search
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
