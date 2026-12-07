@@ -1,10 +1,10 @@
-# Project metadata and configuration for the AI Circus project
+# Project metadata and configuration for AI Open Toolkit (package ai-circus)
 # Author: Angel Martinez-Tenor, 2025. Adapted from https://github.com/angelmtenor/ds-template
 
 [project]
 name = "ai-circus"
 version = "1.0.0" # Follow semantic versioning (MAJOR.MINOR.PATCH)
-description = "The compact reference backend of an AI engineering suite: a RAG retriever, two agent demos and the project conventions."
+description = "AI Open Toolkit, the compact reference backend of the AI Open family: a RAG retriever, two agent demos and the project conventions."
 readme = "README.md"
 requires-python = ">=3.14"
 license = { text = "MIT" }
