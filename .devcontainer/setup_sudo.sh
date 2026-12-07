@@ -1,6 +1,6 @@
 #!/bin/bash
 #
-# Ubuntu 26.04 Simple Setup Script
+# Ubuntu 24.04+ Simple Setup Script (tested on 26.04 LTS)
 #
 # Usage:
 #   chmod +x setup_sudo.sh
@@ -16,7 +16,7 @@
 #
 # Description:
 #   This script performs a streamlined, non-interactive initial setup for
-#   Ubuntu 26.04 systems. It:
+#   Ubuntu 24.04 LTS or newer systems (26.04 LTS recommended). It:
 #     • Ensures execution as root
 #     • Sets system timezone to UTC
 #     • Checks for internet connectivity

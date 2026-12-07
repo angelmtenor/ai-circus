@@ -3,8 +3,8 @@
 
 [project]
 name = "ai-circus"
-version = "0.2.1" # Follow semantic versioning (MAJOR.MINOR.PATCH)
-description = "Smart AI Building Block for innovative applications."
+version = "1.0.0" # Follow semantic versioning (MAJOR.MINOR.PATCH)
+description = "The compact reference backend of an AI engineering suite: a RAG retriever, two agent demos and the project conventions."
 readme = "README.md"
 requires-python = ">=3.14"
 license = { text = "MIT" }
@@ -19,7 +19,7 @@ keywords = [
     "python",
 ]
 classifiers = [
-    "Development Status :: 3 - Alpha",
+    "Development Status :: 5 - Production/Stable",
     "Intended Audience :: Developers",
     "Intended Audience :: Science/Research",
     "License :: OSI Approved :: MIT License",
@@ -74,10 +74,20 @@ dev = [
     "ruff>=0.16.0",     # `# ruff: ignore[<rule-name>]` suppressions need 0.16+
     "twine>=6.1.0",
 ]
+docs = [
+    # Documentation site (mkdocs.yml). MkDocs 2.x drops the plugin/theme API Material relies on: stay on 1.x.
+    "mkdocs>=1.6.1,<2",
+    "mkdocs-material>=9.6,<10",
+]
 
 [build-system]
 requires = ["hatchling"]
 build-backend = "hatchling.build"
+
+# Floors for transitive dependencies with known advisories (`uv audit` fails below them):
+# filelock < 4.3.3 broke ai-circus-framework's CI. Keep these until every dependency requires them.
+[tool.uv]
+constraint-dependencies = ["filelock>=4.3.3"]
 
 # ──────────────────────────────────────────────────────────────────────────────
 #  Ruff

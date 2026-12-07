@@ -2,7 +2,7 @@
 // `commitlint` job, via wagoid/commitlint-github-action). type-enum below matches
 // styleguide.md's documented type list exactly, which differs from
 // @commitlint/config-conventional's defaults (no chore/build/ci here; adds
-// setup/data/release/clean instead) — see styleguide.md "Type" section. Dependabot
+// setup/release/clean instead) — see styleguide.md "Type" section. Dependabot
 // PRs use the `setup` prefix (.github/dependabot.yml) so they pass this check.
 export default {
   extends: ["@commitlint/config-conventional"],
@@ -22,7 +22,6 @@ export default {
         "refactor",
         "test",
         "setup",
-        "data",
         "release",
         "perf",
         "revert",

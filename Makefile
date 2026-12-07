@@ -12,7 +12,7 @@ endif
 CYAN  := $(shell tput setaf 6 2>/dev/null)
 RESET := $(shell tput sgr0 2>/dev/null)
 
-.PHONY: help setup install check update qa ssl-check test unused-packages all build clean zip generate-data-model run ai-hello-world ai-check-api-keys ai-commit ai-sample-assistant ai-sample-agentic ai-generate-data-model ai-app run-container build-container build-container-clean
+.PHONY: help setup install check update qa ssl-check test unused-packages all build clean zip generate-data-model run ai-hello-world ai-check-api-keys ai-commit ai-sample-assistant ai-sample-agentic ai-generate-data-model ai-app run-container build-container build-container-clean docs docs-build
 
 # ── Help ──────────────────────────────────────────────────────────────────────
 
@@ -68,6 +68,12 @@ unused-packages: ## Detect unused packages (deptry)
 # ── Build / release ───────────────────────────────────────────────────────────
 
 all: clean setup check run ## Full end-to-end verification: clean, setup, check, and run
+
+docs: ## Serve the documentation website with live reload (mkdocs.yml)
+	@NO_MKDOCS_2_WARNING=1 uv run --group docs mkdocs serve --strict
+
+docs-build: ## Build the documentation website into site/ with --strict, as CI does
+	@NO_MKDOCS_2_WARNING=1 uv run --group docs mkdocs build --strict --clean
 
 build: ## Build the package
 	@uv build || { echo "❌ build failed."; exit 1; }

@@ -102,3 +102,6 @@ coverage.json
 
 # graphify output
 graphify-out/
+
+# MkDocs build output (make docs-build)
+site/
