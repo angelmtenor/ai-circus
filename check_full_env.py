@@ -330,7 +330,7 @@ def main() -> None:
     parser.add_argument("--verbose", "-v", action="store_true", help="Show all package details")
     args = parser.parse_args()
 
-    printer(Panel("AI Circus Environment Check", style="bold blue", padding=(1, 3)))
+    printer(Panel("AI Open Toolkit Environment Check", style="bold blue", padding=(1, 3)))
 
     checker = Checker(verbose=args.verbose)
     checker.check_virtual_environment()

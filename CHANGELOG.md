@@ -4,6 +4,18 @@ Notable changes per release, newest first. Versions follow [Semantic Versioning]
 release is a git-flow tag (`git tag`); commits follow [Conventional Commits](styleguide.md). Releases before
 v1.0.0 are only recorded as tags and in `git log`.
 
+## v1.0.1 — 2026-12-07
+
+**AI Open Toolkit, part of the AI Open family.** The display name is now AI Open Toolkit, next to
+[AI Open Platform](https://github.com/angelmtenor/ai-circus-framework), [AI Open Training](https://github.com/angelmtenor/ai-open-training)
+and [AI Open Starter](https://github.com/angelmtenor/ai-circus-template). The repository, the `ai-circus` package on
+PyPI and its imports keep their names: upgrading needs nothing.
+
+### Changed
+- README: the family's tagline and a note on the name under the title; the suite table becomes the AI Open family.
+- Documentation site, landscape, styleguide, package description and the environment check's banner use the new
+  names. The Platform's RAG scenario that indexed the old reference notes now indexes the course modules.
+
 ## v1.0.0 — 2026-12-07
 
 **The first stable release, and a new role.** ai-circus is now the compact reference backend of a four-repo suite:

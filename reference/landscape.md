@@ -5,14 +5,14 @@ not teach: alternatives to the tools the course picks, deeper reading, and the w
 landscape. Each entry comes from hands-on use in real projects. Where a tool is a valid option but
 no longer my default, the note says why.
 
-Where a tool runs in [AI Open Framework](https://github.com/angelmtenor/ai-circus-framework), the
-entry says so: the framework is the place to see it working at full scale.
+Where a tool runs in [AI Open Platform](https://github.com/angelmtenor/ai-circus-framework), the
+entry says so: the Platform is the place to see it working at full scale.
 
 ## Engineering and infrastructure
 
 ### Diagramming
 
-The course and the framework draw diagrams as code (Mermaid, SVG). For whiteboard-style sketches:
+The course and the Platform draw diagrams as code (Mermaid, SVG). For whiteboard-style sketches:
 
 * **Excalidraw:** <https://excalidraw.com>
 * **draw.io:** <https://app.diagrams.net>
@@ -30,7 +30,7 @@ The course uses GitHub Actions. The same gates (lint, tests, CVE audit, image sc
 * **Kubernetes Basics** (official tutorial): <https://kubernetes.io/docs/tutorials/kubernetes-basics/>
 * **k3s** (lightweight, production-grade Kubernetes): <https://k3s.io> and **k3d** (k3s in Docker,
   for a laptop): <https://k3d.io>. This is the default local cluster in the course (module 16) and
-  in the framework; it replaces minikube, which these notes used to recommend.
+  in the Platform; it replaces minikube, which these notes used to recommend.
 * **Lens** (desktop UI for clusters): <https://lenshq.io>
 
 ### Infrastructure as code
@@ -131,7 +131,7 @@ Notes from experience:
 * **Streamlit** is still a fast way to build a data app or a prototype, and a good way to learn.
   For a product UI I now recommend **React**: with coding agents (Claude Code and similar), a React
   frontend costs little more to build than a Streamlit one, and it scales in design, state and
-  performance. The framework's UI is React.
+  performance. The Platform's UI is React.
 * **Prefect, Dagster or Airflow** pay off once you have several scheduled pipelines with
   dependencies. For one or two jobs, a Kubernetes CronJob or a Makefile target is enough (the
   course's module 16 uses a CronJob for nightly retraining).
@@ -164,12 +164,12 @@ GluonNLP (built on MXNet, which Apache retired in 2023).
 
 * Chatbots that answer everything without detecting intent first.
 * Python backends far more complex than the problem.
-* Home-made authentication instead of a managed identity provider (the framework uses Keycloak).
+* Home-made authentication instead of a managed identity provider (the Platform uses Keycloak).
 * No structured outputs, so tool calls break at random.
 
 ### Tool landscape
 
-| Area | Tools | In the framework |
+| Area | Tools | In the Platform |
 |---|---|---|
 | Agent frameworks | [LangGraph](https://github.com/langchain-ai/langgraph), [LangChain](https://python.langchain.com/docs/), [OpenAI Agents SDK](https://github.com/openai/openai-agents-python) | LangChain `create_agent` on LangGraph (`rag-agent`, `form-agent`, `assistant`) |
 | Agent UI | [CopilotKit](https://www.copilotkit.ai/) and the AG-UI protocol, [Chainlit](https://github.com/Chainlit/chainlit), [Open WebUI](https://github.com/open-webui/open-webui), [LibreChat](https://github.com/danny-avila/LibreChat) | AG-UI + CopilotKit; Open WebUI and LibreChat as optional chat UIs |
