@@ -1,8 +1,11 @@
-# 2025 Enhanced Git Commit Message Style Guide
-Author: Angel Martinez-Tenor, 2025. Adapted from https://github.com/angelmtenor/ds-template
+# Git Commit Message Style Guide
+Same conventions as ai-circus-template and AI Open Framework, so commits read the same across the suite.
 
 ## Overview
-This guide defines the conventions for writing Git commit messages in a Python-based data science project. It aligns with the [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/) specification to ensure clarity, consistency, and maintainability in the project's version history. Well-crafted commit messages facilitate collaboration, debugging, and automation (e.g., generating changelogs).
+This guide defines the conventions for writing Git commit messages in this project. It aligns
+with the [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/) specification to
+ensure clarity, consistency, and maintainability in the project's version history. Well-crafted
+commit messages facilitate collaboration, debugging, and automation (e.g., generating changelogs).
 
 ## Message Structure
 A commit message consists of three parts:
@@ -16,18 +19,17 @@ A commit message consists of three parts:
 - The subject should be a concise, imperative summary (ideally ≤50 characters) that starts with a capital letter and avoids ending punctuation.
 
 Example:
-• feat: Add new authentication method
+• feat: Add health-check endpoint
 
 ### Type
 The type indicates the nature of the change. Use one of the following:
-- `feat`: A new feature (e.g., adding a new model or functionality)
-- `fix`: A bug fix (e.g., correcting an error in data processing)
+- `feat`: A new feature
+- `fix`: A bug fix
 - `docs`: Changes to documentation (e.g., updating README or docstrings)
 - `style`: Formatting or code style changes (e.g., applying PEP 8) with no functional change
 - `refactor`: Refactoring production code (e.g., restructuring code for clarity)
 - `test`: Adding or refactoring tests (e.g., unit tests) with no production code change
 - `setup`: Updating build tasks or package configurations (e.g., updating `pyproject.toml`)
-- `data`: Adding or updating data files (e.g., CSV, Parquet datasets)
 - `release`: Creating a new release (e.g., publishing a Python package)
 - `perf`: Performance improvements (e.g., optimizing a query or algorithm)
 - `revert`: Reverting a previous commit (e.g., undoing a problematic change)
@@ -65,25 +67,19 @@ The subject is a concise summary of the change. It must:
   - Providing context for code reviewers
 - **Breaking Changes**: Clearly mark breaking changes using `!` or a "BREAKING CHANGE" footer to alert team members.
 - **Issue Tracking**: Reference issue numbers in the footer (e.g., "Closes #123") if using an issue tracker like GitHub Issues.
-- **Python and Data Science Considerations**:
-  - Use `setup` for changes to Python dependencies or build tools (e.g., uv, setup scripts..).
-  - Use `data` for commits involving datasets, which are common in data science projects.
-  - Prioritize clear messages for Python-specific changes, as readability is a core principle of Python (per PEP 20).
 
 ## Examples
 ### Basic Examples
 ```
-• feat: "Add Ollama integration"
-• docs: "Add instructions for executing the open OCR app"
-• refactor: "Move the missing features function to the helper library"
-• feat: "Add a dummy classifier to the helper library"
-• feat: "Automate (stratified) training/test and features/target splits"
-• fix: "Display categorical targets (previously not shown)"
-• fix: "Binary target parsed to float instead of int"
-• perf: "Optimize database query for faster performance"
-• revert: "Revert 'feat: Add feature X' due to critical bug"
-
+• feat: Add retry logic to the example service client
+• docs: Add instructions for running the Docker container
+• refactor: Move shared HTTP helpers into core/
+• test: Add coverage for config drift detection
+• fix: Handle missing EXAMPLE_SERVICE_API_KEY gracefully
+• perf: Reduce cold-start time of the settings loader
+• revert: Revert "feat: Add caching layer" due to regression
 ```
+
 ### Extended Example with Body and Footer
 ```
 feat: Add new authentication mechanism
@@ -98,13 +94,7 @@ Closes #456
 - **Collaboration**: Clear messages help team members understand changes, improving code reviews.
 - **Debugging**: Detailed commit messages make it easier to trace bugs or changes in the project history.
 - **Automation**: Structured messages support tools that generate release notes or changelogs.
-- **Onboarding**: Informative commit messages help new developers understand the project’s evolution.
-
-## Python and Data Science Notes
-- **Dependency Management**: Use the `setup` type for changes to Python package configurations (e.g., updating `pyproject.toml`).
-- **Data Files**: Use the `data` type for commits involving datasets, such as adding new CSV files or updating Parquet files, which are common in data science workflows.
-- **Model Updates**: Use `feat` or `fix` for changes to ML / GenAI models, ensuring the subject clearly describes the update (e.g., "Combine LLM & M for time-series prediction").
-- **Readability**: Python emphasizes readability (per PEP 20), so commit messages should be clear and descriptive, especially for complex data processing or model training changes.
+- **Onboarding**: Informative commit messages help new developers understand the project's evolution.
 
 ## Credits
 This guide incorporates principles from the [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/) specification.
