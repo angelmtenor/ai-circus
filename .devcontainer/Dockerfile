@@ -1,5 +1,5 @@
-# Dev Container: Data Science Ubuntu 26.04
-# Author: Angel Martinez-Tenor (updated by Grok)
+# Dev Container: Data Science on Ubuntu 26.04 LTS (any Ubuntu 24.04+ base works)
+# Author: Angel Martinez-Tenor
 # Date: 2025
 # Source: https://github.com/angelmtenor/ds-template
 # Description: Builds a development container with Git, UV, Cookiecutter, and essential data science tools.
