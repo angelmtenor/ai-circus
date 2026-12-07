@@ -31,7 +31,7 @@ jobs:
         uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
           enable-cache: true
-      - name: Build the site (strict: any broken link, anchor or image fails)
+      - name: Build the site (strict, so any broken link, anchor or image fails)
         run: uv run --only-group docs --locked mkdocs build --strict --clean
       - name: Upload the site for GitHub Pages
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
