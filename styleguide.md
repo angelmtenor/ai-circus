@@ -1,5 +1,5 @@
 # Git Commit Message Style Guide
-Same conventions as ai-circus-template and AI Open Framework, so commits read the same across the suite.
+Same conventions as AI Open Starter and AI Open Platform, so commits read the same across the AI Open family.
 
 ## Overview
 This guide defines the conventions for writing Git commit messages in this project. It aligns
