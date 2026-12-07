@@ -4,7 +4,14 @@ Notable changes per release, newest first. Versions follow [Semantic Versioning]
 release is a git-flow tag (`git tag`); commits follow [Conventional Commits](styleguide.md). Releases before
 v1.0.0 are only recorded as tags and in `git log`.
 
-## Unreleased
+## v1.0.0 — 2026-12-07
+
+**The first stable release, and a new role.** ai-circus is now the compact reference backend of a four-repo suite:
+[AI Open Training](https://github.com/angelmtenor/ai-open-training) teaches, [ai-circus-template](https://github.com/angelmtenor/ai-circus-template)
+starts projects, [AI Open Framework](https://github.com/angelmtenor/ai-circus-framework) runs the full platform, and
+this repo stays a small example you can read in an afternoon. From here on, [Semantic Versioning](https://semver.org/)
+covers its `make` targets, its console scripts and the `settings.yaml` format. Upgrading from v0.2.1 needs nothing
+beyond `uv sync`: no code changed.
 
 ### Changed
 - **The repo's role in the suite:** the README now presents ai-circus next to
