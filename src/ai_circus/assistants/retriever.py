@@ -7,7 +7,8 @@ from __future__ import annotations
 
 from typing import Any, Literal
 
-from langchain_community.vectorstores import FAISS
+import faiss
+import numpy as np
 from langchain_core.documents import Document
 from langchain_core.embeddings import Embeddings
 from langchain_core.retrievers import BaseRetriever
@@ -19,13 +20,60 @@ from ai_circus.models import get_embeddings
 logger = get_logger(__name__)
 
 
+class FaissStore:
+    """A minimal in-memory vector store: an exact (flat L2) FAISS index plus the documents it points to."""
+
+    def __init__(self, embeddings: Embeddings) -> None:
+        """
+        Create an empty store. The index is built on the first add, once the embedding dimension is known.
+
+        Args:
+            embeddings (Embeddings): Embeddings used for both documents and queries.
+        """
+        self._embeddings = embeddings
+        self._index: faiss.IndexFlatL2 | None = None
+        self.documents: list[Document] = []
+
+    def add_documents(self, documents: list[Document]) -> None:
+        """
+        Embed the documents and add them to the index.
+
+        Args:
+            documents (list[Document]): Documents to add.
+        """
+        if not documents:
+            return
+        vectors = np.asarray(self._embeddings.embed_documents([d.page_content for d in documents]), dtype=np.float32)
+        if self._index is None:
+            self._index = faiss.IndexFlatL2(vectors.shape[1])
+        self._index.add(vectors)
+        self.documents.extend(documents)
+
+    def similarity_search(self, query: str, k: int) -> list[Document]:
+        """
+        Return the k documents closest to the query (nearest first).
+
+        Args:
+            query (str): The query string.
+            k (int): Number of documents to return.
+
+        Returns:
+            list[Document]: Up to k documents.
+        """
+        if self._index is None or k <= 0:
+            return []
+        vector = np.asarray([self._embeddings.embed_query(query)], dtype=np.float32)
+        _, indices = self._index.search(vector, min(k, len(self.documents)))
+        return [self.documents[i] for i in indices[0] if i != -1]
+
+
 class Retriever(BaseRetriever):
     """Retriever class for indexing and querying documents using FAISS, with optional hybrid BM25 retrieval."""
 
     _embeddings: Embeddings = PrivateAttr()
     _hybrid: bool = PrivateAttr()
     _default_k: int = PrivateAttr()
-    _vectorstore: FAISS = PrivateAttr()
+    _vectorstore: FaissStore = PrivateAttr()
     _documents: list[Document] = PrivateAttr(default_factory=list)
 
     @property
@@ -44,8 +92,8 @@ class Retriever(BaseRetriever):
         return self._default_k
 
     @property
-    def vectorstore(self) -> FAISS:
-        """The FAISS vectorstore."""
+    def vectorstore(self) -> FaissStore:
+        """The FAISS vector store."""
         return self._vectorstore
 
     @property
@@ -81,9 +129,7 @@ class Retriever(BaseRetriever):
         self._hybrid = hybrid
         self._default_k = default_k
 
-        # Initialize empty FAISS index without texts (non-empty placeholder: some providers, e.g. Google, reject "")
-        self._vectorstore = FAISS.from_texts(["placeholder"], self._embeddings)
-        self._vectorstore.delete([self._vectorstore.index_to_docstore_id[0]])  # Remove dummy document
+        self._vectorstore = FaissStore(self._embeddings)
 
         if hybrid:
             self._documents = []
@@ -135,7 +181,7 @@ class Retriever(BaseRetriever):
             logger.warning("hybrid=True is set but BM25 is not yet implemented — using vector search only")
 
         k = k if k is not None else self.default_k
-        return self.vectorstore.as_retriever(search_kwargs={"k": k}).invoke(query)
+        return self.vectorstore.similarity_search(query, k)
 
     def _get_relevant_documents(self, query: str, *, run_manager: object | None = None) -> list[Document]:
         """
