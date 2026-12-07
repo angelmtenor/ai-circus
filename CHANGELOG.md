@@ -4,7 +4,10 @@ Notable changes per release, newest first. Versions follow [Semantic Versioning]
 release is a git-flow tag (`git tag`); commits follow [Conventional Commits](styleguide.md). Releases before
 v1.0.0 are only recorded as tags and in `git log`.
 
-## Unreleased
+## v1.1.0 — 2026-12-07
+
+**One dependency fewer.** The FAISS retriever drops the archived `langchain-community` package. Upgrading needs only
+`uv sync`, unless your code reached into `Retriever.vectorstore`: it now has `add_documents` and `similarity_search`.
 
 ### Changed
 - **The retriever no longer needs `langchain-community`**, which is archived. `Retriever` keeps its API and now keeps
