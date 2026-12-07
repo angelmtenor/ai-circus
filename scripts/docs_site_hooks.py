@@ -28,7 +28,7 @@ _FENCE = re.compile(r"^(\s*)(```+|~~~+)")
 _EXTERNAL = re.compile(r"^(?:[a-z][a-z0-9+.-]*:|//|#)", re.IGNORECASE)
 
 
-def _nav_pages(nav: Any) -> list[str]:  # noqa: ANN401 - mkdocs nav is untyped YAML
+def _nav_pages(nav: Any) -> list[str]:
     """Every Markdown path named in the `nav` config, in order."""
     if isinstance(nav, str):
         return [nav] if nav.endswith(".md") and not _EXTERNAL.match(nav) else []
@@ -39,11 +39,11 @@ def _nav_pages(nav: Any) -> list[str]:  # noqa: ANN401 - mkdocs nav is untyped Y
     return []
 
 
-def _repo_root(config: Any) -> Path:  # noqa: ANN401
+def _repo_root(config: Any) -> Path:
     return Path(config.config_file_path).parent
 
 
-def on_files(files: Files, config: Any) -> Files:  # noqa: ANN401
+def on_files(files: Files, config: Any) -> Files:
     """Add each nav page that is not under docs_dir from the repository root."""
     root = _repo_root(config)
     for path in _nav_pages(config.nav):
@@ -69,7 +69,7 @@ def _github_url(root: Path, repo_url: str, page_dir: str, target: str, files: Fi
     return f"{repo_url.rstrip('/')}/{kind}/{BRANCH}/{resolved.rstrip('/')}" + (sep + anchor if sep else "")
 
 
-def on_page_markdown(markdown: str, page: Any, config: Any, files: Files) -> str:  # noqa: ANN401
+def on_page_markdown(markdown: str, page: Any, config: Any, files: Files) -> str:
     """Point links to repository files the site does not serve at GitHub (fenced code is left untouched)."""
     root, repo_url = _repo_root(config), config.repo_url
     page_dir = posixpath.dirname(page.file.src_uri)
