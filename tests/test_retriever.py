@@ -6,61 +6,48 @@ Author: Angel Martinez-Tenor, 2026.
 from __future__ import annotations
 
 import pytest
-from langchain_core.documents import Document
+from langchain_core.embeddings import Embeddings
 
-import ai_circus.assistants.retriever as retriever_module
-from ai_circus.assistants.retriever import Retriever
+from ai_circus.assistants.retriever import FaissStore, Retriever
 
 
-class FakeVectorStore:
-    """Minimal FAISS stand-in that records added documents without building a real index."""
+class KeywordEmbeddings(Embeddings):
+    """Deterministic, offline embeddings: one dimension per keyword, 1.0 when the text contains it."""
+
+    KEYWORDS = ("python", "java", "rust")
 
     def __init__(self) -> None:
-        """Seed a fake placeholder entry, mirroring FAISS.from_texts(["placeholder"], ...)."""
-        self.index_to_docstore_id = {0: "placeholder-id"}
-        self.deleted: list[str] = []
-        self.documents: list[Document] = []
+        """Start with no recorded calls."""
+        self.calls = 0
 
-    @classmethod
-    def from_texts(cls, texts: list[str], embeddings: object) -> FakeVectorStore:
-        """Mimic FAISS.from_texts by returning a fresh fake store."""
-        return cls()
+    def _embed(self, text: str) -> list[float]:
+        return [1.0 if word in text.lower() else 0.0 for word in self.KEYWORDS]
 
-    def delete(self, ids: list[str]) -> None:
-        """Record deleted ids."""
-        self.deleted.extend(ids)
+    def embed_documents(self, texts: list[str]) -> list[list[float]]:
+        """Embed each text and count the call."""
+        self.calls += 1
+        return [self._embed(t) for t in texts]
 
-    def add_documents(self, documents: list[Document]) -> None:
-        """Record added documents."""
-        self.documents.extend(documents)
-
-    def as_retriever(self, search_kwargs: dict[str, int]) -> object:
-        """Return an object whose invoke() returns the first k stored documents."""
-        docs = self.documents[: search_kwargs["k"]]
-
-        class _SubRetriever:
-            def invoke(self, query: str) -> list[Document]:
-                return docs
-
-        return _SubRetriever()
+    def embed_query(self, text: str) -> list[float]:
+        """Embed the query and count the call."""
+        self.calls += 1
+        return self._embed(text)
 
 
-@pytest.fixture(autouse=True)
-def fake_faiss(monkeypatch: pytest.MonkeyPatch) -> None:
-    """Patch FAISS with an in-memory stand-in so no real embeddings/index are built."""
-    monkeypatch.setattr(retriever_module, "FAISS", FakeVectorStore)
+TEXTS = ["Python is a versatile language.", "Java runs the enterprise.", "Rust is memory safe."]
 
 
 def make_retriever(**kwargs: object) -> Retriever:
-    """Build a Retriever with a dummy embeddings object (never called by FakeVectorStore)."""
-    return Retriever(embeddings=object(), **kwargs)
+    """Build a Retriever over the offline keyword embeddings."""
+    return Retriever(embeddings=KeywordEmbeddings(), **kwargs)
 
 
-def test_init_removes_placeholder_document() -> None:
-    """The constructor should clean up the dummy placeholder document used to init FAISS."""
+def test_init_does_not_call_the_embeddings() -> None:
+    """Building an empty retriever must not spend an embeddings call (no placeholder document)."""
     retriever = make_retriever()
 
-    assert retriever.vectorstore.deleted == ["placeholder-id"]
+    assert retriever.embeddings.calls == 0
+    assert retriever.vectorstore.documents == []
 
 
 def test_add_texts_requires_matching_metadata_length() -> None:
@@ -78,7 +65,7 @@ def test_add_texts_populates_vectorstore_and_hybrid_documents() -> None:
     retriever.add_texts(["a", "b"], metadatas=[{"source": "x"}, {"source": "y"}])
 
     assert [d.page_content for d in retriever.vectorstore.documents] == ["a", "b"]
-    assert [d.page_content for d in retriever.documents] == ["a", "b"]
+    assert [d.metadata["source"] for d in retriever.documents] == ["x", "y"]
 
 
 def test_retrieve_returns_empty_list_for_blank_query() -> None:
@@ -88,21 +75,46 @@ def test_retrieve_returns_empty_list_for_blank_query() -> None:
     assert retriever.retrieve("   ") == []
 
 
-def test_retrieve_uses_default_k_and_returns_documents() -> None:
-    """retrieve() should query the vectorstore with default_k when k is not given."""
+def test_retrieve_on_empty_store_returns_empty_list() -> None:
+    """Querying before anything is indexed returns nothing instead of failing."""
+    assert make_retriever().retrieve("python") == []
+
+
+def test_retrieve_returns_nearest_documents_first() -> None:
+    """retrieve() returns the closest document first and honours default_k."""
     retriever = make_retriever(default_k=1)
-    retriever.add_texts(["a", "b"])
+    retriever.add_texts(TEXTS)
 
-    results = retriever.retrieve("query")
+    assert [d.page_content for d in retriever.retrieve("tell me about rust")] == [TEXTS[2]]
+    assert retriever.retrieve("java", k=2)[0].page_content == TEXTS[1]
 
-    assert len(results) == 1
+
+def test_retrieve_caps_k_at_the_number_of_documents() -> None:
+    """Asking for more documents than indexed returns all of them, without FAISS's -1 padding."""
+    retriever = make_retriever()
+    retriever.add_texts(TEXTS[:2])
+
+    assert len(retriever.retrieve("python", k=10)) == 2
+
+
+def test_store_adds_across_several_calls() -> None:
+    """Later adds extend the same index; ids stay aligned with the documents."""
+    store = FaissStore(KeywordEmbeddings())
+    store.add_documents([])
+    assert store.similarity_search("rust", k=1) == []
+
+    retriever = make_retriever()
+    retriever.add_texts(TEXTS[:1])
+    retriever.add_texts(TEXTS[1:])
+
+    assert retriever.retrieve("rust", k=1)[0].page_content == TEXTS[2]
 
 
 def test_get_relevant_documents_delegates_to_retrieve() -> None:
     """The BaseRetriever hook should delegate to retrieve()."""
     retriever = make_retriever()
-    retriever.add_texts(["only text"])
+    retriever.add_texts(["only python text"])
 
-    docs = retriever._get_relevant_documents("query")
+    docs = retriever._get_relevant_documents("python")
 
-    assert [d.page_content for d in docs] == ["only text"]
+    assert [d.page_content for d in docs] == ["only python text"]
